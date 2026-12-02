@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login to Play | Tower of Hanoi</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card glass">
+            <h1 id="main-title">Tower of Hanoi</h1>
+            
+            <!-- Role Selection -->
+            <div id="role-selection" class="role-grid">
+                <button class="role-btn user-main-btn" onclick="showForm('user')">
+                    <div class="icon">👤</div>
+                    <span>USER</span>
+                </button>
+                <button class="role-btn admin-main-btn" onclick="showForm('admin')">
+                    <div class="icon">🔐</div>
+                    <span>ADMIN</span>
+                </button>
+            </div>
+            
+            <!-- User Login Form -->
+            <div id="user-login-section" class="form-section hidden">
+                <button class="back-btn" onclick="showRoleSelection()">← Back</button>
+                <h2>User Login</h2>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Enter your username" autocomplete="off">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password">
+                    </div>
+                    
+                    <p id="error-message" class="error-text hidden">Please enter all fields</p>
+                    
+                    <button type="submit" class="btn btn-login">Login to Play</button>
+                    <button type="button" class="btn btn-guest" id="guest-btn">Fast Start (Guest)</button>
+                </form>
+            </div>
+
+            <!-- Admin Login Form -->
+            <div id="admin-login-section" class="form-section hidden">
+                <button class="back-btn" onclick="showRoleSelection()">← Back</button>
+                <h2>Admin Login</h2>
+                <form id="admin-login-form">
+                    <div class="input-group">
+                        <label for="admin-username">Admin ID</label>
+                        <input type="text" id="admin-username" placeholder="Enter admin ID" autocomplete="off">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="admin-password">Secure Password</label>
+                        <input type="password" id="admin-password" placeholder="Enter password">
+                    </div>
+                    
+                    <p id="admin-error-message" class="error-text hidden">Invalid credentials</p>
+                    
+                    <button type="submit" class="btn btn-admin">Access Dashboard</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

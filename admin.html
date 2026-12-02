@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Tower of Hanoi</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- MAIN DASHBOARD -->
+    <div class="dashboard-container" id="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="icon">⚡</span>
+                    <span class="text">Hanoi Admin</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="game.html" class="nav-item">
+                    <span class="icon">🎮</span> Go to Game
+                </a>
+                <a href="#" id="logout-btn" class="nav-item logout">
+                    <span class="icon">🚪</span> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <div class="title-section">
+                    <h1>Dashboard</h1>
+                    <p id="total-users-label">Total Users Recorded: 0</p>
+                </div>
+                <div class="user-profile">
+                    <span>Welcome, Admin</span>
+                    <div class="avatar">A</div>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Total Players</h3>
+                        <p id="stat-total">0</p>
+                    </div>
+                    <div class="stat-icon blue">👥</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Success Rate</h3>
+                        <p id="stat-rate">0%</p>
+                    </div>
+                    <div class="stat-icon green">🏆</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Avg Moves</h3>
+                        <p id="stat-moves">0</p>
+                    </div>
+                    <div class="stat-icon orange">🔄</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>Best Time</h3>
+                        <p id="stat-time">--:--</p>
+                    </div>
+                    <div class="stat-icon purple">⏱️</div>
+                </div>
+            </section>
+
+            <section class="table-controls">
+                <div class="filter-group">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="search-user" placeholder="Search by username...">
+                    </div>
+                    <select id="filter-status">
+                        <option value="all">Everywhere</option>
+                        <option value="completed">Completed</option>
+                        <option value="incomplete">Incomplete</option>
+                    </select>
+                    <select id="sort-by">
+                        <option value="latest">Latest First</option>
+                        <option value="moves-asc">Moves (Low to High)</option>
+                        <option value="time-asc">Time (Fastest First)</option>
+                    </select>
+                </div>
+                <button id="reset-data" class="btn-danger">Clear All Data</button>
+            </section>
+
+            <section class="table-container">
+                <table id="user-table">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Status</th>
+                            <th>Moves</th>
+                            <th>Time</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-table-body">
+                        <!-- Rows injected by JS -->
+                    </tbody>
+                </table>
+                <div id="no-data" class="no-data hidden">
+                    <p>No user data found matches your filters.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

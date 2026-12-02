@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tower of Hanoi | Game</title>
+    <link rel="stylesheet" href="game.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="game-container">
+        <header>
+            <div class="stat">Moves: <span id="move-count">0</span></div>
+            <div class="stat">Time: <span id="timer">00:00</span></div>
+        </header>
+
+        <main class="board">
+            <div class="rod-container" id="container-A">
+                <div class="rod" id="A"></div>
+                <div class="label">A</div>
+            </div>
+            <div class="rod-container" id="container-B">
+                <div class="rod" id="B"></div>
+                <div class="label">B</div>
+            </div>
+            <div class="rod-container" id="container-C">
+                <div class="rod" id="C"></div>
+                <div class="label">C</div>
+            </div>
+        </main>
+        <section class="controls">
+            <button onclick="resetGame()">Reset Game</button>
+            <select id="difficulty" onchange="changeDifficulty(this.value)">
+                <option value="3">3 Disks</option>
+                <option value="4">4 Disks</option>
+                <option value="5">5 Disks</option>
+            </select>
+        </section>
+    </div>
+
+    <!-- Rules Overlay -->
+    <div id="rules-overlay" class="overlay">
+        <div class="rules-card glass">
+            <h1 id="rules-title">GAME RULES</h1>
+            <ul class="rules-list">
+                <li><span class="step">1</span> A player can move only one disk at a time.</li>
+                <li><span class="step">2</span> Large disk cannot be placed above a small disk.</li>
+                <li><span class="step">3</span> All disks must be placed on the third rod to finish.</li>
+                <li id="move-limit-rule"><span class="step">4</span> For 3 disks, only 9 moves are available.</li>
+            </ul>
+            <button class="btn-continue" onclick="closeRules()">CONTINUE</button>
+        </div>
+    </div>
+
+    <!-- The game logic is now in game.js -->
+    <script src="game.js"></script>
+</body>
+</html>
